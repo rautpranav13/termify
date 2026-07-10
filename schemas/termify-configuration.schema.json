@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termify.dev/schemas/termify-configuration.schema.json",
+  "title": "Termify Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "termify.enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "termify.iconMode": {
+      "type": "string",
+      "enum": ["auto", "devicon", "codicon", "none"],
+      "default": "auto"
+    },
+    "termify.startupCommandPolicy": {
+      "type": "string",
+      "enum": ["never", "confirmWorkspace", "always"],
+      "default": "confirmWorkspace"
+    },
+    "termify.defaultTerminalLocation": {
+      "type": "string",
+      "enum": ["panel", "editor"],
+      "default": "panel"
+    },
+    "termify.showRecent": {
+      "type": "boolean",
+      "default": true
+    },
+    "termify.workspacePresets.enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "termify.projectPresetFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": [".vscode/termify.presets.json"]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "deviconVersion": "2.17.0",
+  "deviconRef": "v2.17.0",
+  "fontName": "termify-devicons",
+  "fontPath": "./assets/icons/generated/termify-devicons.woff",
+  "icons": [
+    { "id": "termify-git", "devicon": "git", "variant": "plain", "codepoint": 57345 },
+    { "id": "termify-npm", "devicon": "npm", "variant": "plain", "codepoint": 57346 },
+    { "id": "termify-pnpm", "devicon": "pnpm", "variant": "plain", "codepoint": 57347 },
+    { "id": "termify-yarn", "devicon": "yarn", "variant": "original", "codepoint": 57348 },
+    { "id": "termify-bun", "devicon": "bun", "variant": "plain", "codepoint": 57349 },
+    { "id": "termify-flutter", "devicon": "flutter", "variant": "plain", "codepoint": 57350 },
+    { "id": "termify-react", "devicon": "react", "variant": "original", "codepoint": 57351 },
+    { "id": "termify-nextjs", "devicon": "nextjs", "variant": "plain", "codepoint": 57352 },
+    { "id": "termify-angular", "devicon": "angular", "variant": "plain", "codepoint": 57353 },
+    { "id": "termify-vuejs", "devicon": "vuejs", "variant": "plain", "codepoint": 57354 },
+    { "id": "termify-nodejs", "devicon": "nodejs", "variant": "plain", "codepoint": 57355 },
+    { "id": "termify-java", "devicon": "java", "variant": "plain", "codepoint": 57356 },
+    { "id": "termify-rust", "devicon": "rust", "variant": "original", "codepoint": 57357 },
+    { "id": "termify-go", "devicon": "go", "variant": "plain", "codepoint": 57358 },
+    { "id": "termify-docker", "devicon": "docker", "variant": "plain", "codepoint": 57359 },
+    { "id": "termify-kubernetes", "devicon": "kubernetes", "variant": "plain", "codepoint": 57360 },
+    { "id": "termify-terraform", "devicon": "terraform", "variant": "plain", "codepoint": 57361 },
+    {
+      "id": "termify-amazonwebservices",
+      "devicon": "amazonwebservices",
+      "variant": "plain-wordmark",
+      "codepoint": 57362
+    },
+    { "id": "termify-firebase", "devicon": "firebase", "variant": "plain", "codepoint": 57363 },
+    { "id": "termify-mongodb", "devicon": "mongodb", "variant": "plain", "codepoint": 57364 },
+    { "id": "termify-postgresql", "devicon": "postgresql", "variant": "plain", "codepoint": 57365 },
+    { "id": "termify-redis", "devicon": "redis", "variant": "plain", "codepoint": 57366 }
+  ]
+}

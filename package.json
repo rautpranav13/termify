@@ -1,0 +1,616 @@
+{
+  "name": "termify",
+  "displayName": "Termify",
+  "description": "Create predefined, polished VS Code terminals from a native picker.",
+  "version": "0.0.1",
+  "publisher": "rautpranav",
+  "license": "MIT",
+  "icon": "assets/marketplace/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rautpranav13/termify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rautpranav13/termify/issues"
+  },
+  "homepage": "https://github.com/rautpranav13/termify#readme",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "profiles",
+    "developer tools",
+    "shell",
+    "quick pick"
+  ],
+  "activationEvents": [
+    "onCommand:termify.newTerminal",
+    "onCommand:termify.newTerminalFromPreset",
+    "onCommand:termify.repeatLastTerminal",
+    "onCommand:termify.manageFavorites",
+    "onCommand:termify.importPresets",
+    "onCommand:termify.exportPresets",
+    "onCommand:termify.openSettings",
+    "onCommand:termify.validatePresets"
+  ],
+  "main": "./dist/extension.js",
+  "browser": "./dist/web/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "termify.newTerminal",
+        "title": "New Terminal",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.newTerminalFromPreset",
+        "title": "New Terminal From Preset",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.repeatLastTerminal",
+        "title": "Repeat Last Terminal",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.manageFavorites",
+        "title": "Manage Favorites",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.importPresets",
+        "title": "Import Presets",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.exportPresets",
+        "title": "Export Presets",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.openSettings",
+        "title": "Open Settings",
+        "category": "Termify"
+      },
+      {
+        "command": "termify.validatePresets",
+        "title": "Validate Presets",
+        "category": "Termify"
+      }
+    ],
+    "configuration": {
+      "title": "Termify",
+      "properties": {
+        "termify.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Termify commands and preset loading."
+        },
+        "termify.iconMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "devicon",
+            "codicon",
+            "none"
+          ],
+          "default": "auto",
+          "description": "Controls how Termify resolves preset icons."
+        },
+        "termify.startupCommandPolicy": {
+          "type": "string",
+          "enum": [
+            "never",
+            "confirmWorkspace",
+            "always"
+          ],
+          "default": "confirmWorkspace",
+          "description": "Controls when Termify may run preset startup commands."
+        },
+        "termify.defaultTerminalLocation": {
+          "type": "string",
+          "enum": [
+            "panel",
+            "editor"
+          ],
+          "default": "panel",
+          "description": "Default location for terminals created by Termify."
+        },
+        "termify.showRecent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show recently used presets in Termify pickers."
+        },
+        "termify.workspacePresets.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Allow Termify to load workspace and project preset definitions when trust policy permits it."
+        },
+        "termify.projectPresetFiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".vscode/termify.presets.json"
+          ],
+          "scope": "resource",
+          "description": "Project preset files Termify may inspect when workspace preset loading is enabled."
+        }
+      }
+    },
+    "icons": {
+      "termify-git": {
+        "description": "Termify git icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E001"
+        }
+      },
+      "termify-npm": {
+        "description": "Termify npm icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E002"
+        }
+      },
+      "termify-pnpm": {
+        "description": "Termify pnpm icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E003"
+        }
+      },
+      "termify-yarn": {
+        "description": "Termify yarn icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E004"
+        }
+      },
+      "termify-bun": {
+        "description": "Termify bun icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E005"
+        }
+      },
+      "termify-flutter": {
+        "description": "Termify flutter icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E006"
+        }
+      },
+      "termify-react": {
+        "description": "Termify react icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E007"
+        }
+      },
+      "termify-nextjs": {
+        "description": "Termify nextjs icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E008"
+        }
+      },
+      "termify-angular": {
+        "description": "Termify angular icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E009"
+        }
+      },
+      "termify-vuejs": {
+        "description": "Termify vuejs icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00A"
+        }
+      },
+      "termify-nodejs": {
+        "description": "Termify nodejs icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00B"
+        }
+      },
+      "termify-java": {
+        "description": "Termify java icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00C"
+        }
+      },
+      "termify-rust": {
+        "description": "Termify rust icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00D"
+        }
+      },
+      "termify-go": {
+        "description": "Termify go icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00E"
+        }
+      },
+      "termify-docker": {
+        "description": "Termify docker icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E00F"
+        }
+      },
+      "termify-kubernetes": {
+        "description": "Termify kubernetes icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E010"
+        }
+      },
+      "termify-terraform": {
+        "description": "Termify terraform icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E011"
+        }
+      },
+      "termify-amazonwebservices": {
+        "description": "Termify amazonwebservices icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E012"
+        }
+      },
+      "termify-firebase": {
+        "description": "Termify firebase icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E013"
+        }
+      },
+      "termify-mongodb": {
+        "description": "Termify mongodb icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E014"
+        }
+      },
+      "termify-postgresql": {
+        "description": "Termify postgresql icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E015"
+        }
+      },
+      "termify-redis": {
+        "description": "Termify redis icon",
+        "default": {
+          "fontPath": "./assets/icons/generated/termify-devicons.woff",
+          "fontCharacter": "\\E016"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "termify.color.default",
+        "description": "Default Termify terminal icon color.",
+        "defaults": {
+          "dark": "#8B949E",
+          "light": "#8B949E",
+          "highContrast": "#8B949E",
+          "highContrastLight": "#8B949E"
+        }
+      },
+      {
+        "id": "termify.color.git",
+        "description": "Git terminal icon color.",
+        "defaults": {
+          "dark": "#F05032",
+          "light": "#F05032",
+          "highContrast": "#F05032",
+          "highContrastLight": "#F05032"
+        }
+      },
+      {
+        "id": "termify.color.github",
+        "description": "GitHub terminal icon color.",
+        "defaults": {
+          "dark": "#8B949E",
+          "light": "#8B949E",
+          "highContrast": "#8B949E",
+          "highContrastLight": "#8B949E"
+        }
+      },
+      {
+        "id": "termify.color.npm",
+        "description": "npm terminal icon color.",
+        "defaults": {
+          "dark": "#CB3837",
+          "light": "#CB3837",
+          "highContrast": "#CB3837",
+          "highContrastLight": "#CB3837"
+        }
+      },
+      {
+        "id": "termify.color.pnpm",
+        "description": "pnpm terminal icon color.",
+        "defaults": {
+          "dark": "#F9AD00",
+          "light": "#F9AD00",
+          "highContrast": "#F9AD00",
+          "highContrastLight": "#F9AD00"
+        }
+      },
+      {
+        "id": "termify.color.yarn",
+        "description": "Yarn terminal icon color.",
+        "defaults": {
+          "dark": "#2C8EBB",
+          "light": "#2C8EBB",
+          "highContrast": "#2C8EBB",
+          "highContrastLight": "#2C8EBB"
+        }
+      },
+      {
+        "id": "termify.color.bun",
+        "description": "Bun terminal icon color.",
+        "defaults": {
+          "dark": "#FBF0DF",
+          "light": "#FBF0DF",
+          "highContrast": "#FBF0DF",
+          "highContrastLight": "#FBF0DF"
+        }
+      },
+      {
+        "id": "termify.color.flutter",
+        "description": "Flutter terminal icon color.",
+        "defaults": {
+          "dark": "#02569B",
+          "light": "#02569B",
+          "highContrast": "#02569B",
+          "highContrastLight": "#02569B"
+        }
+      },
+      {
+        "id": "termify.color.react",
+        "description": "React terminal icon color.",
+        "defaults": {
+          "dark": "#61DAFB",
+          "light": "#61DAFB",
+          "highContrast": "#61DAFB",
+          "highContrastLight": "#61DAFB"
+        }
+      },
+      {
+        "id": "termify.color.nextjs",
+        "description": "Next.js terminal icon color.",
+        "defaults": {
+          "dark": "#8B949E",
+          "light": "#8B949E",
+          "highContrast": "#8B949E",
+          "highContrastLight": "#8B949E"
+        }
+      },
+      {
+        "id": "termify.color.angular",
+        "description": "Angular terminal icon color.",
+        "defaults": {
+          "dark": "#DD0031",
+          "light": "#DD0031",
+          "highContrast": "#DD0031",
+          "highContrastLight": "#DD0031"
+        }
+      },
+      {
+        "id": "termify.color.vue",
+        "description": "Vue terminal icon color.",
+        "defaults": {
+          "dark": "#42B883",
+          "light": "#42B883",
+          "highContrast": "#42B883",
+          "highContrastLight": "#42B883"
+        }
+      },
+      {
+        "id": "termify.color.node",
+        "description": "Node.js terminal icon color.",
+        "defaults": {
+          "dark": "#83CD29",
+          "light": "#83CD29",
+          "highContrast": "#83CD29",
+          "highContrastLight": "#83CD29"
+        }
+      },
+      {
+        "id": "termify.color.python",
+        "description": "Python terminal icon color.",
+        "defaults": {
+          "dark": "#3776AB",
+          "light": "#3776AB",
+          "highContrast": "#3776AB",
+          "highContrastLight": "#3776AB"
+        }
+      },
+      {
+        "id": "termify.color.java",
+        "description": "Java terminal icon color.",
+        "defaults": {
+          "dark": "#E76F00",
+          "light": "#E76F00",
+          "highContrast": "#E76F00",
+          "highContrastLight": "#E76F00"
+        }
+      },
+      {
+        "id": "termify.color.rust",
+        "description": "Rust terminal icon color.",
+        "defaults": {
+          "dark": "#DEA584",
+          "light": "#DEA584",
+          "highContrast": "#DEA584",
+          "highContrastLight": "#DEA584"
+        }
+      },
+      {
+        "id": "termify.color.go",
+        "description": "Go terminal icon color.",
+        "defaults": {
+          "dark": "#00ADD8",
+          "light": "#00ADD8",
+          "highContrast": "#00ADD8",
+          "highContrastLight": "#00ADD8"
+        }
+      },
+      {
+        "id": "termify.color.docker",
+        "description": "Docker terminal icon color.",
+        "defaults": {
+          "dark": "#2496ED",
+          "light": "#2496ED",
+          "highContrast": "#2496ED",
+          "highContrastLight": "#2496ED"
+        }
+      },
+      {
+        "id": "termify.color.kubernetes",
+        "description": "Kubernetes terminal icon color.",
+        "defaults": {
+          "dark": "#326CE5",
+          "light": "#326CE5",
+          "highContrast": "#326CE5",
+          "highContrastLight": "#326CE5"
+        }
+      },
+      {
+        "id": "termify.color.terraform",
+        "description": "Terraform terminal icon color.",
+        "defaults": {
+          "dark": "#7B42BC",
+          "light": "#7B42BC",
+          "highContrast": "#7B42BC",
+          "highContrastLight": "#7B42BC"
+        }
+      },
+      {
+        "id": "termify.color.aws",
+        "description": "AWS terminal icon color.",
+        "defaults": {
+          "dark": "#FF9900",
+          "light": "#FF9900",
+          "highContrast": "#FF9900",
+          "highContrastLight": "#FF9900"
+        }
+      },
+      {
+        "id": "termify.color.azure",
+        "description": "Azure terminal icon color.",
+        "defaults": {
+          "dark": "#0078D4",
+          "light": "#0078D4",
+          "highContrast": "#0078D4",
+          "highContrastLight": "#0078D4"
+        }
+      },
+      {
+        "id": "termify.color.firebase",
+        "description": "Firebase terminal icon color.",
+        "defaults": {
+          "dark": "#FFCA28",
+          "light": "#FFCA28",
+          "highContrast": "#FFCA28",
+          "highContrastLight": "#FFCA28"
+        }
+      },
+      {
+        "id": "termify.color.mongodb",
+        "description": "MongoDB terminal icon color.",
+        "defaults": {
+          "dark": "#47A248",
+          "light": "#47A248",
+          "highContrast": "#47A248",
+          "highContrastLight": "#47A248"
+        }
+      },
+      {
+        "id": "termify.color.postgresql",
+        "description": "PostgreSQL terminal icon color.",
+        "defaults": {
+          "dark": "#336791",
+          "light": "#336791",
+          "highContrast": "#336791",
+          "highContrastLight": "#336791"
+        }
+      },
+      {
+        "id": "termify.color.redis",
+        "description": "Redis terminal icon color.",
+        "defaults": {
+          "dark": "#DC382D",
+          "light": "#DC382D",
+          "highContrast": "#DC382D",
+          "highContrastLight": "#DC382D"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --production",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "icons:generate": "node scripts/icons/generate-icons.mjs",
+    "icons:validate": "node scripts/validate/validate-icons.mjs",
+    "performance:validate": "node scripts/validate/validate-performance.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:extension": "node scripts/run-extension-tests.mjs",
+    "test:web": "node scripts/validate/validate-web-extension.mjs",
+    "test:web:browser": "node scripts/run-web-tests.mjs",
+    "validate": "npm run lint && npm run typecheck && npm run test && npm run icons:validate && npm run build && npm run performance:validate",
+    "package": "npm run build:prod && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.9",
+    "@eslint/js": "^9.12.0",
+    "@types/node": "^22.7.5",
+    "@types/vscode": "1.93.0",
+    "@typescript-eslint/eslint-plugin": "^8.8.1",
+    "@typescript-eslint/parser": "^8.8.1",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/test-web": "^0.0.64",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.28.1",
+    "eslint": "^9.12.0",
+    "fantasticon": "^4.1.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.8.1",
+    "vitest": "^4.1.10"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "@playwright/browser-chromium@1.61.1": true,
+    "@vscode/vsce-sign@2.0.9": true,
+    "fsevents@2.3.2": true,
+    "keytar@7.9.0": true,
+    "fsevents@2.3.3": true,
+    "ttf2woff2@8.0.1": true,
+    "es5-ext@0.10.64": true
+  }
+}

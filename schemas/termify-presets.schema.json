@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termify.dev/schemas/termify-presets.schema.json",
+  "title": "Termify Preset Collection",
+  "type": "object",
+  "required": ["schemaVersion", "categories", "presets"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "categories": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/category" }
+    },
+    "presets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/preset" }
+    }
+  },
+  "$defs": {
+    "icon": {
+      "type": "object",
+      "required": ["kind", "id", "fallback"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["themeIcon", "codicon", "devicon", "image", "emoji"] },
+        "id": { "type": "string", "minLength": 1 },
+        "fallback": { "type": "string", "minLength": 1 }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "category": {
+      "type": "object",
+      "required": ["id", "label", "icon", "sortOrder"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "icon": { "$ref": "#/$defs/icon" },
+        "sortOrder": { "type": "integer" }
+      }
+    },
+    "startup": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": true,
+      "properties": {
+        "mode": { "enum": ["none", "sendText", "shellIntegration"] },
+        "commandLine": { "type": "string" },
+        "executable": { "type": "string" },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "confirm": { "enum": ["never", "workspace", "always"] }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "required": ["id", "version", "label", "categoryId", "icon", "color", "terminal"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "detail": { "type": "string" },
+        "categoryId": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "icon": { "$ref": "#/$defs/icon" },
+        "color": { "$ref": "#/$defs/color" },
+        "terminal": {
+          "type": "object",
+          "required": ["name"],
+          "additionalProperties": true,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "cwd": { "type": "string" },
+            "shellPath": { "type": "string" },
+            "shellArgs": { "type": "array", "items": { "type": "string" } },
+            "isTransient": { "type": "boolean" },
+            "hideFromUser": { "type": "boolean" }
+          }
+        },
+        "startup": { "$ref": "#/$defs/startup" },
+        "trust": {
+          "type": "object",
+          "required": ["workspaceCommandPolicy"],
+          "additionalProperties": false,
+          "properties": {
+            "workspaceCommandPolicy": {
+              "enum": ["builtInSafe", "requiresTrust", "requiresConfirmation", "disabled"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

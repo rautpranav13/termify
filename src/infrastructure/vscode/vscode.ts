@@ -1,0 +1,12 @@
+export { TermifyExtensionLifecycle } from './extensionLifecycle';
+export { TerminalFactory } from './terminalFactory';
+export { createTerminalLaunchPlan } from './terminalLaunchPlan';
+export type { CreatedTerminal } from './terminalFactory';
+export type { TerminalLaunchPlan, TerminalStartupPlan } from './terminalLaunchPlan';
+export { TerminalStartupExecutor } from './terminalStartupExecutor';
+export { VscodeCommandRegistrationApi } from './vscodeCommandRegistrationApi';
+export { VscodeErrorHandler } from './vscodeErrorHandler';
+export { VscodePresetTransferService } from './vscodePresetTransferService';
+export { VscodePresetTerminalLauncher } from './vscodePresetTerminalLauncher';
+export { VscodeSettingsService } from './vscodeSettingsService';
+export { VscodeWorkspaceTrustState } from './vscodeWorkspaceTrustState';

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "source-control",
+      "label": "Source Control",
+      "description": "Version control and repository workflows.",
+      "icon": { "kind": "codicon", "id": "source-control", "fallback": "source-control" },
+      "sortOrder": 10
+    },
+    {
+      "id": "package-managers",
+      "label": "Package Managers",
+      "description": "JavaScript and runtime package managers.",
+      "icon": { "kind": "codicon", "id": "package", "fallback": "package" },
+      "sortOrder": 20
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks",
+      "description": "Application frameworks and frontend stacks.",
+      "icon": { "kind": "codicon", "id": "project", "fallback": "project" },
+      "sortOrder": 30
+    },
+    {
+      "id": "runtimes",
+      "label": "Runtimes",
+      "description": "Programming languages and runtime tools.",
+      "icon": { "kind": "codicon", "id": "code", "fallback": "code" },
+      "sortOrder": 40
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile",
+      "description": "Mobile development toolchains.",
+      "icon": { "kind": "codicon", "id": "device-mobile", "fallback": "device-mobile" },
+      "sortOrder": 50
+    },
+    {
+      "id": "containers",
+      "label": "Containers",
+      "description": "Container and orchestration tools.",
+      "icon": { "kind": "codicon", "id": "server-environment", "fallback": "server" },
+      "sortOrder": 60
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud",
+      "description": "Cloud provider command-line tools.",
+      "icon": { "kind": "codicon", "id": "cloud", "fallback": "cloud" },
+      "sortOrder": 70
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "description": "Databases and data services.",
+      "icon": { "kind": "codicon", "id": "database", "fallback": "database" },
+      "sortOrder": 80
+    },
+    {
+      "id": "infrastructure",
+      "label": "Infrastructure",
+      "description": "Infrastructure automation and operations.",
+      "icon": { "kind": "codicon", "id": "tools", "fallback": "tools" },
+      "sortOrder": 90
+    }
+  ],
+  "presets": []
+}

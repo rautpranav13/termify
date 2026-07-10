@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+dist-types/
+coverage/
+*.vsix
+*.log
+.vscode-test/
+.vscode-test-web/
+
+docs/
