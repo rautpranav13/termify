@@ -25,3 +25,4 @@ package-lock.json
 tsconfig.json
 vitest.config.ts
 *.vsix
+assets/marketplace/icon_large.png
